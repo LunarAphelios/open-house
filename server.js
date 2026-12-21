@@ -49,8 +49,16 @@ app.get('/auth/signin', authCtrl.showSignInForm)
 app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+
+
 app.get('/listings', listingsCtrl.index)
-app.get('/listings/new', listingsCtrl.showNewForm)
+app.get('/listings/new', isSignedIn, listingsCtrl.showNewForm)
+app.post('/listings',isSignedIn, listingsCtrl.create)
+app.get('/listings/:listingId', listingsCtrl.show)
+app.get('/listings/:listingId/edit',isSignedIn, listingsCtrl.edit)
+app.put('/listings/:listingId',isSignedIn, listingsCtrl.update)
+app.delete('/listings/:listingId',isSignedIn, listingsCtrl.deleteListing)
+
 app.get('/*splat', (req, res) => {
   res.render('error.ejs', { message: '404 Page not found' })
 })
