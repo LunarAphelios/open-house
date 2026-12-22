@@ -2,19 +2,24 @@
 <body>
     <%- include('../partials/nav') %>
     <main>
-        <h1><%= listing.streetAddress %></h1>
-        <img class="property-image" src="<%= listing.image %>" alt="Property at <%= listing.streetAddress %>">
-        <p><%= listing.city %> · <%= listing.size %> m²</p>
-        <p class="price">BHD <%= listing.price %></p>
-        <% if (user) { %>
-        <div class="actions">
-            <a class="button" href="/listings/<%= listing._id %>/edit">Edit Listing</a>
-        <form action="/listings/ <%= listing._id %>?_method=DELETE" method="POST">
-            <button type="submit">Delete</button>
-        </form>
-        
-        </div>
-        <% } %>
+        <h1>Show Page</h1>
+            <!-- <article class="listing-card"> -->
+                    <img src="<%= listing.image %>" alt="" class="property-image">
+                    <h2><%= listing.streetAddress %></h2>
+                    <p><%= listing.city %></p>
+                    <p><%= listing.size %></p>
+                    <p class="price"><%= listing.price %> BHD</p>
+
+                    <% if (user) { %>
+                    <div class="actions">
+                        <a href="/listings/<%= listing._id %>/edit" class="button">Edit</a>
+
+                        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+                            <button type="submit" class="delete-button">Delete</button>
+                        </form>
+                    </div>
+                    <% } %>
+                <!-- </article> -->
     </main>
 </body>
 </html>
