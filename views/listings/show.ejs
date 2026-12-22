@@ -22,6 +22,21 @@
                         </form>
                     </div>
                     <% } %>
+                    <p> <%= listing.favoritedByUsers.length %> favorites</p>
+
+                    <% if(user) { %>
+                        <% if (userHasFavorited) { %>
+                        <form action="/listings/<%= listing._id %>/favorites/?_method=DELETE" method="POST">
+                            <button type="submit">Remove from favorites</button>
+                        </form>
+                    <% } else { %>
+                        <form action="/listings/<%= listing._id %>/favorites" method="POST">
+                            <button type="submit">Add to favorites</button>
+                        </form>
+                    <% } %>
+                    <% } else { %>
+                        <p><a href="/auth/signin">Sign in</a> to favorite this listing</p>
+                    <% } %>
                 <!-- </article> -->
     </main>
 </body>

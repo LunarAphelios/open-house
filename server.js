@@ -62,6 +62,11 @@ app.get('/listings/:listingId/edit', isSignedIn, listingsCtrl.edit)
 app.put('/listings/:listingId', isSignedIn, listingsCtrl.update)
 app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
 
+//FAVORITE ROUTES
+app.post('/listings/:listingId/favorites',isSignedIn, listingsCtrl.favorite)
+app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
+
+
 app.get('/*splat', (req, res) => {
   res.render('error.ejs', { message: '404 Page Not Found' })
 })
