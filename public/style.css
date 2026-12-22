@@ -3,13 +3,13 @@
 /* Color palette */
 
 html {
-    --primary: #005f73;
-    --secondary: #001219;
-    --accent: #ee9b00;
-    --background: #f7f8f5;
-    --surface: #ffffff;
-    --text: #001219;
-    --border: #d4ded9;
+    --primary: #971044;
+    --secondary: #c34674;
+    --accent: #cdb4db;
+    --background: #ffeff5;
+    --surface: #fff9fb;
+    --text: #000d17;
+    --border: #a2d2ff;
     --danger: #9b2226;
 }
 
@@ -120,6 +120,7 @@ nav button {
     background: var(--surface);
     color: var(--primary);
 }
+
 .alert {
     color: var(--danger);
     border: 1px solid var(--danger);
@@ -149,16 +150,12 @@ nav button {
     border-radius: 0.5rem;
 }
 
-.price {
-    color: var(--primary);
-    font-size: 1.25rem;
-    font-weight: bold;
-}
 .property-image {
     width: 100%;
     max-width: 650px;
     border-radius: 0.5rem;
 }
+
 .actions {
     display: flex;
     align-items: center;
