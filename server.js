@@ -14,6 +14,7 @@ const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
 const listingsCtrl = require('./controllers/listings')
+const questionsCtrl = require('./controllers/questions')
 
 
 // ---------- MONGODB CONNECTION ------------- //
@@ -65,6 +66,9 @@ app.delete('/listings/:listingId', isSignedIn, listingsCtrl.deleteListing)
 //FAVORITE ROUTES
 app.post('/listings/:listingId/favorites',isSignedIn, listingsCtrl.favorite)
 app.delete('/listings/:listingId/favorites', isSignedIn, listingsCtrl.unfavorite)
+
+//QUESTIONS ROUTES
+app.post('/listings/:listingId/questions', isSignedIn, questionsCtrl.create)
 
 
 app.get('/*splat', (req, res) => {

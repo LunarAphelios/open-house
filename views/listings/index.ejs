@@ -15,7 +15,8 @@
                     <h2><%= listing.streetAddress %></h2>
                     <p><%= listing.city %></p>
                     <p><%= listing.size %></p>
-                    <p class="price"><%= listing.price %></p>
+                    <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(listing.price) %></p>
+
                     <a href="/listings/<%= listing._id %>" class="button">View Listing</a>
                 </article>
             <% }) %>

@@ -25,7 +25,7 @@ const create = async (req, res) => {
 
 const show = async (req, res) => {
     console.log(req.params.listingId)
-    const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username')
+    const foundListing = await Listing.findById(req.params.listingId).populate('owner', 'username').populate('questions.author','username')
 
     let userHasFavorited = false
 
@@ -93,7 +93,6 @@ const unfavorite = async (req, res) => {
 
     res.redirect(`/listings/${req.params.listingId}`)
 }
-
 
 module.exports = {
     index,

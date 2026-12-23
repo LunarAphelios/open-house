@@ -2,13 +2,14 @@
 <body>
     <%- include('../partials/nav') %>
     <main>
-        <h1>Show Page</h1>
+        
             <!-- <article class="listing-card"> -->
                     <img src="<%= listing.image %>" alt="" class="property-image">
                     <h2><%= listing.streetAddress %></h2>
                     <p><%= listing.city %></p>
                     <p><%= listing.size %></p>
-                    <p class="price"><%= listing.price %> BHD</p>
+                    <p class="price"><%= new Intl.NumberFormat('en-BH', { style: 'currency', currency: 'BHD' }).format(listing.price) %></p>
+
                     <p>Listed by <%= listing.owner.username %></p>
 
 
@@ -38,6 +39,31 @@
                         <p><a href="/auth/signin">Sign in</a> to favorite this listing</p>
                     <% } %>
                 <!-- </article> -->
+                
+                <section class="questions">
+                    <h2>Questions</h2>
+                    <% if (listing.questions.length===0)  { %>
+                        <p>No questions yet</p>
+                    
+                    <% } else { %>
+                        <% listing.questions.forEach((question) => { %>
+                            <article class="question">
+                                <p> <%= question.text %></p>
+                                <p>Asked by: <%= question.author.username %></p>
+                            </article>
+                        <% }) %>
+                    <% } %> 
+
+                    <% if (user) { %>
+                        <form action="/listings/<%= listing._id%>/questions" method="POST">
+                            <label for="text">Ask a question:</label>
+                            <textarea name="text" placeholder="question here" required rows="3"></textarea>
+                            <button type="submit">Post question</button>
+                        </form>
+                    <% } else { %>
+                            <p><a href="/auth/signin">Sign in</a> to ask a question</p>
+                    <% } %>
+                </section>
     </main>
 </body>
 </html>
